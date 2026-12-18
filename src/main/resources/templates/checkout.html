@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>结算 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <h1 class="page-title">确认订单并模拟支付</h1>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}">错误</div>
+    <div class="alert" style="background:#fff7e8;color:#a86a1d">
+        本页面为课程实验的模拟支付：点击“确认支付”后订单直接标记为已支付，不会跳转任何真实支付平台。
+    </div>
+    <div th:if="${#lists.size(items) == 0}" class="form-card">购物车为空，<a href="/">去选购商品</a></div>
+    <div th:if="${#lists.size(items) > 0}" style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px">
+        <div>
+            <div class="table-wrap">
+                <div class="cart-item" style="background:#fafbfc;font-weight:600;color:var(--muted)">
+                    <span>商品</span><span>单价</span><span>数量</span><span>小计</span><span></span>
+                </div>
+                <div class="cart-item" th:each="it : ${items}">
+                    <span th:text="${it.name}">商品</span>
+                    <span>￥<span th:text="${it.price}">0</span></span>
+                    <span th:text="${it.quantity}">1</span>
+                    <span class="amount">￥<span th:text="${it.subtotal}">0</span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-card">
+            <form th:action="@{/order/checkout}" method="post">
+                <div class="form-group"><label>收货人 *</label><input class="form-control" name="receiverName" th:value="${user.realName}" required></div>
+                <div class="form-group"><label>手机号 *</label><input class="form-control" name="receiverPhone" th:value="${user.phone}" required></div>
+                <div class="form-group"><label>收货地址 *</label><input class="form-control" name="receiverAddress" required placeholder="请输入详细收货地址"></div>
+                <div class="form-group"><label>确认邮箱</label><input class="form-control" type="email" name="email" th:value="${user.email}" placeholder="用于接收订单确认邮件（可选）"></div>
+                <button type="submit" class="btn btn-primary btn-block">确认支付（模拟）</button>
+            </form>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

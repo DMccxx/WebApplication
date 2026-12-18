@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>订单管理 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <div class="admin-layout">
+        <div class="sidebar">
+            <a href="/admin">📊 销售统计</a>
+            <a href="/admin/products">📦 商品管理</a>
+            <a href="/admin/orders" class="active">🧾 订单管理</a>
+            <a href="/admin/users">👥 客户管理</a>
+            <a href="/admin/logs">📜 行为日志</a>
+            <a href="/">🏠 返回商城</a>
+        </div>
+        <div>
+            <h1 class="page-title">订单管理</h1>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>订单编号</th><th>用户</th><th>金额</th><th>状态</th><th>下单时间</th><th>操作</th></tr></thead>
+                    <tbody>
+                    <tr th:each="o : ${orders}">
+                        <td th:text="${o.orderNo}">编号</td>
+                        <td th:text="${o.username}">用户</td>
+                        <td class="amount">￥<span th:text="${o.totalAmount}">0</span></td>
+                        <td><span class="status" th:class="'status ' + ${o.status}" th:text="${o.status}">状态</span></td>
+                        <td th:text="${o.createTime}">时间</td>
+                        <td><a th:href="@{/admin/order/{id}(id=${o.id})}">处理</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>牛蛋商城 - 首页</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <div th:if="${param.error}" class="alert alert-error">
+        <th:block th:switch="${param.error[0]}">
+            <span th:case="'no_permission'">无权访问管理端，请用管理员账号登录。</span>
+            <span th:case="'product_unavailable'">商品不存在或已下架。</span>
+            <span th:case="*">操作未完成，请重试。</span>
+        </th:block>
+    </div>
+    <h1 class="page-title">欢迎来到牛蛋商城</h1>
+    <p th:if="${keyword}" style="color:var(--muted)">搜索结果：“<span th:text="${keyword}"></span>”，共 <span th:text="${#lists.size(products)}">0</span> 件商品</p>
+
+    <div class="product-grid" th:if="${#lists.size(products) > 0}">
+        <div class="product-card" th:each="p : ${products}">
+            <a th:href="@{/product/{id}(id=${p.id})}">
+                <div class="product-thumb"><span th:text="${p.category}">分类</span></div>
+                <div class="product-info">
+                    <div class="product-name" th:text="${p.name}">商品名</div>
+                    <div class="product-price"><small>￥</small><span th:text="${p.price}">0.00</span></div>
+                    <div class="stock">库存 <span th:text="${p.stock}">0</span> 件</div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div th:if="${#lists.size(products) == 0}" class="form-card">没有找到相关商品，换个关键词试试。</div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

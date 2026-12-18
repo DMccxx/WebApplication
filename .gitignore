@@ -1,0 +1,17 @@
+# 编译产物
+target/
+*.class
+*.jar
+
+# Maven Wrapper 的 jar 需要保留（项目靠它构建），单独放开
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE 与系统文件
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

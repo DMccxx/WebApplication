@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>管理后台 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <div class="admin-layout">
+        <div class="sidebar">
+            <a href="/admin" class="active">📊 销售统计</a>
+            <a href="/admin/products">📦 商品管理</a>
+            <a href="/admin/orders">🧾 订单管理</a>
+            <a href="/admin/users">👥 客户管理</a>
+            <a href="/admin/logs">📜 行为日志</a>
+            <a href="/">🏠 返回商城</a>
+        </div>
+        <div>
+            <h1 class="page-title">销售统计报表</h1>
+            <div class="stat-grid">
+                <div class="stat-card"><div class="label">总销售额</div><div class="value">￥<span th:text="${totalSales}">0</span></div></div>
+                <div class="stat-card"><div class="label">已支付订单</div><div class="value" th:text="${paidOrders}">0</div></div>
+                <div class="stat-card"><div class="label">全部订单</div><div class="value" th:text="${allOrders}">0</div></div>
+                <div class="stat-card"><div class="label">注册用户</div><div class="value" th:text="${userCount}">0</div></div>
+                <div class="stat-card"><div class="label">在售商品</div><div class="value" th:text="${productCount}">0</div></div>
+            </div>
+
+            <h2 class="section-title">热销商品 TOP5</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>商品名称</th><th>销量</th><th>销售额</th></tr></thead>
+                    <tbody>
+                    <tr th:each="h : ${hotProducts}">
+                        <td th:text="${h.name}">商品</td>
+                        <td th:text="${h.qty}">0</td>
+                        <td class="amount">￥<span th:text="${h.amount}">0</span></td>
+                    </tr>
+                    <tr th:if="${#lists.size(hotProducts) == 0}"><td colspan="3" style="color:var(--muted)">暂无销售数据</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="section-title">近 7 天销售趋势</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>日期</th><th>订单数</th><th>销售额</th></tr></thead>
+                    <tbody>
+                    <tr th:each="d : ${dailySales}">
+                        <td th:text="${d.day}">日期</td>
+                        <td th:text="${d.cnt}">0</td>
+                        <td class="amount">￥<span th:text="${d.amount}">0</span></td>
+                    </tr>
+                    <tr th:if="${#lists.size(dailySales) == 0}"><td colspan="3" style="color:var(--muted)">暂无销售数据</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>行为日志 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <div class="admin-layout">
+        <div class="sidebar">
+            <a href="/admin">📊 销售统计</a>
+            <a href="/admin/products">📦 商品管理</a>
+            <a href="/admin/orders">🧾 订单管理</a>
+            <a href="/admin/users">👥 客户管理</a>
+            <a href="/admin/logs" class="active">📜 行为日志</a>
+            <a href="/">🏠 返回商城</a>
+        </div>
+        <div>
+            <h1 class="page-title">浏览 / 购买行为日志</h1>
+            <p style="color:var(--muted);margin-bottom:14px">记录顾客的登录、浏览商品、加入购物车、购买下单等行为，最多显示最近 200 条。</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>时间</th><th>用户</th><th>模块</th><th>动作</th><th>描述</th><th>IP</th></tr></thead>
+                    <tbody>
+                    <tr th:each="l : ${logs}">
+                        <td th:text="${l.createTime}">时间</td>
+                        <td th:text="${l.username}">—</td>
+                        <td th:text="${l.module}">模块</td>
+                        <td th:text="${l.action}">动作</td>
+                        <td th:text="${l.detail}">描述</td>
+                        <td th:text="${l.ip}">IP</td>
+                    </tr>
+                    <tr th:if="${#lists.size(logs) == 0}"><td colspan="6" style="color:var(--muted)">暂无日志记录</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

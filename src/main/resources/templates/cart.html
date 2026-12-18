@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>购物车 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <h1 class="page-title">我的购物车</h1>
+    <div th:if="${#lists.size(items) == 0}" class="form-card">
+        购物车还是空的。<a href="/">去逛逛商品</a>
+    </div>
+    <div th:if="${#lists.size(items) > 0}">
+        <div class="table-wrap">
+            <div class="cart-item" style="background:#fafbfc;font-weight:600;color:var(--muted)">
+                <span>商品</span><span>单价</span><span>数量</span><span>小计</span><span>操作</span>
+            </div>
+            <div class="cart-item" th:each="it : ${items}">
+                <a th:href="@{/product/{id}(id=${it.productId})}" th:text="${it.name}">商品</a>
+                <span class="amount">￥<span th:text="${it.price}">0</span></span>
+                <form class="qty-form" th:action="@{/cart/update}" method="post">
+                    <input type="hidden" name="productId" th:value="${it.productId}">
+                    <input type="number" name="quantity" th:value="${it.quantity}" min="1" class="form-control">
+                    <button type="submit" class="btn btn-sm">改</button>
+                </form>
+                <span class="amount">￥<span th:text="${it.subtotal}">0</span></span>
+                <form th:action="@{/cart/remove}" method="post">
+                    <input type="hidden" name="productId" th:value="${it.productId}">
+                    <button type="submit" class="btn btn-sm btn-danger">删除</button>
+                </form>
+            </div>
+        </div>
+        <div class="cart-total">
+            <form th:action="@{/cart/clear}" method="post"><button type="submit" class="btn btn-sm">清空购物车</button></form>
+            <span>共 <span th:text="${#lists.size(items)}">0</span> 种商品</span>
+            <a href="/order/checkout" class="btn btn-primary">去结算 →</a>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

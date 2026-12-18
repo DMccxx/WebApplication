@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"></head>
+<body>
+<!-- 公共导航片段 -->
+<nav th:fragment="navbar" class="navbar">
+  <div class="navbar-inner">
+    <a class="logo" href="/">🛒 牛蛋商城</a>
+    <div class="nav-links">
+      <a href="/">首页</a>
+      <a href="/cart">购物车<span class="badge" th:text="${cartCount}">0</span></a>
+      <a href="/orders">我的订单</a>
+    </div>
+    <div class="nav-right">
+      <form class="search-bar" th:action="@{/}" method="get">
+        <input type="text" name="keyword" placeholder="搜索商品" th:value="${keyword}">
+        <button type="submit" class="btn btn-sm">搜索</button>
+      </form>
+      <th:block th:if="${loginUser != null}">
+        <span class="user-chip">👤 <span th:text="${loginUser.username}">用户</span></span>
+        <a th:if="${loginUser.role == 'ADMIN'}" href="/admin">管理后台</a>
+        <a href="/user/logout">注销</a>
+      </th:block>
+      <th:block th:if="${loginUser == null}">
+        <a href="/login">登录</a>
+        <a href="/register">注册</a>
+      </th:block>
+    </div>
+  </div>
+</nav>
+<div th:fragment="footer" class="footer">© 2026 牛蛋商城 · 网络应用架构与设计课程实验</div>
+</body>
+</html>

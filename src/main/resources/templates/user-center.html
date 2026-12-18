@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container narrow">
+    <h1 class="page-title">个人中心</h1>
+    <div class="form-card" th:if="${loginUser != null}">
+        <p><b>用户名：</b><span th:text="${loginUser.username}"></span></p>
+        <p><b>姓名：</b><span th:text="${loginUser.realName}">—</span></p>
+        <p><b>手机号：</b><span th:text="${loginUser.phone}">—</span></p>
+        <p><b>邮箱：</b><span th:text="${loginUser.email}">—</span></p>
+        <p style="margin-top:16px"><a href="/orders" class="btn btn-primary">查看我的订单</a></p>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

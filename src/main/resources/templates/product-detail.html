@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.name} + ' - 牛蛋商城'">商品详情</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <a href="/" style="color:var(--muted)">← 返回商品列表</a>
+    <div class="detail-wrap" style="margin-top:16px">
+        <div class="detail-image"><span th:text="${product.category}">分类</span></div>
+        <div>
+            <h1 th:text="${product.name}">商品名称</h1>
+            <div class="detail-price">￥<span th:text="${product.price}">0.00</span></div>
+            <p style="color:var(--muted);margin:12px 0" th:text="${product.description}">商品描述</p>
+            <p style="color:var(--muted)">库存：<span th:text="${product.stock}">0</span> 件</p>
+            <div style="margin-top:24px;display:flex;gap:10px;align-items:center">
+                <form th:action="@{/cart/add}" method="post" style="display:flex;gap:10px;align-items:center">
+                    <input type="hidden" name="productId" th:value="${product.id}">
+                    <input type="number" name="quantity" value="1" min="1" max="99" class="form-control" style="width:80px">
+                    <button type="submit" class="btn btn-primary">加入购物车</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>我的订单 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <h1 class="page-title">我的订单</h1>
+    <div th:if="${#lists.size(orders) == 0}" class="form-card">暂无订单记录。<a href="/">去购物</a></div>
+    <div class="table-wrap" th:if="${#lists.size(orders) > 0}">
+        <table>
+            <thead><tr><th>订单编号</th><th>下单时间</th><th>金额</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody>
+            <tr th:each="o : ${orders}">
+                <td th:text="${o.orderNo}">编号</td>
+                <td th:text="${o.createTime}">时间</td>
+                <td class="amount">￥<span th:text="${o.totalAmount}">0</span></td>
+                <td><span class="status" th:class="'status ' + ${o.status}" th:text="${o.status}">状态</span></td>
+                <td><a th:href="@{/orders/{id}(id=${o.id})}">查看详情</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

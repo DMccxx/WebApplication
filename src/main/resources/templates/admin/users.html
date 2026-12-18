@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>客户管理 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <div class="admin-layout">
+        <div class="sidebar">
+            <a href="/admin">📊 销售统计</a>
+            <a href="/admin/products">📦 商品管理</a>
+            <a href="/admin/orders">🧾 订单管理</a>
+            <a href="/admin/users" class="active">👥 客户管理</a>
+            <a href="/admin/logs">📜 行为日志</a>
+            <a href="/">🏠 返回商城</a>
+        </div>
+        <div>
+            <h1 class="page-title">客户管理</h1>
+            <div th:if="${resetOk}" class="alert alert-success" th:text="${resetOk}">密码已重置</div>
+            <div th:if="${resetError}" class="alert alert-error" th:text="${resetError}">错误</div>
+            <p style="color:var(--muted);font-size:13px;margin:0 0 12px">提示：密码以 BCrypt 加密存储，无法查看原文；如需变更，可使用下方「重置密码」为新密码。</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>用户名</th><th>姓名</th><th>手机号</th><th>邮箱</th><th>角色</th><th>状态</th><th>密码</th><th>操作</th></tr></thead>
+                    <tbody>
+                    <tr th:each="u : ${users}">
+                        <td th:text="${u.id}">1</td>
+                        <td th:text="${u.username}">用户</td>
+                        <td th:text="${u.realName}">—</td>
+                        <td th:text="${u.phone}">—</td>
+                        <td th:text="${u.email}">—</td>
+                        <td th:text="${u.role == 'ADMIN' ? '管理员' : '顾客'}">顾客</td>
+                        <td th:text="${u.status == 1 ? '正常' : '禁用'}">正常</td>
+                        <td><span style="color:var(--muted);font-size:12px">已加密·不可见</span>
+                            <details style="margin-top:6px">
+                                <summary style="cursor:pointer;color:var(--primary);font-size:12px">重置密码</summary>
+                                <form th:action="@{/admin/user/resetPassword}" method="post" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;min-width:150px">
+                                    <input type="hidden" name="userId" th:value="${u.id}">
+                                    <input class="form-control" type="password" name="newPassword" placeholder="新密码(≥6位)" required style="padding:4px;font-size:12px">
+                                    <input class="form-control" type="password" name="confirmPassword" placeholder="确认新密码" required style="padding:4px;font-size:12px">
+                                    <button type="submit" class="btn btn-sm">确认重置</button>
+                                </form>
+                            </details>
+                        </td>
+                        <td>
+                            <form th:action="@{/admin/user/status}" method="post" style="display:inline-flex;gap:6px;align-items:center">
+                                <input type="hidden" name="userId" th:value="${u.id}">
+                                <select name="status" class="form-control" style="width:80px;padding:4px">
+                                    <option value="1" th:selected="${u.status == 1}">正常</option>
+                                    <option value="0" th:selected="${u.status == 0}">禁用</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm">改</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

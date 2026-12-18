@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>注册 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container narrow">
+    <h1 class="page-title">用户注册</h1>
+    <div class="form-card">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}">错误</div>
+        <form th:action="@{/user/register}" method="post">
+            <div class="form-group"><label>用户名 *</label><input class="form-control" name="username" th:value="${username}" required></div>
+            <div class="form-group"><label>密码 *</label><input class="form-control" type="password" name="password" required></div>
+            <div class="form-group"><label>确认密码 *</label><input class="form-control" type="password" name="confirmPassword" required></div>
+            <div class="form-group"><label>姓名</label><input class="form-control" name="realName"></div>
+            <div class="form-group"><label>手机号</label><input class="form-control" name="phone"></div>
+            <div class="form-group"><label>邮箱（用于接收确认邮件）</label><input class="form-control" type="email" name="email"></div>
+            <button type="submit" class="btn btn-primary btn-block">注册</button>
+        </form>
+        <p style="margin-top:16px;color:var(--muted);font-size:13px">已有账号？<a href="/login">去登录</a></p>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

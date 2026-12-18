@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品管理 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <div class="admin-layout">
+        <div class="sidebar">
+            <a href="/admin">📊 销售统计</a>
+            <a href="/admin/products" class="active">📦 商品管理</a>
+            <a href="/admin/orders">🧾 订单管理</a>
+            <a href="/admin/users">👥 客户管理</a>
+            <a href="/admin/logs">📜 行为日志</a>
+            <a href="/">🏠 返回商城</a>
+        </div>
+        <div>
+            <h1 class="page-title">商品管理</h1>
+            <p style="margin-bottom:16px"><a href="/admin/product/new" class="btn btn-primary">+ 新增商品</a></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>商品名称</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
+                    <tbody>
+                    <tr th:each="p : ${products}">
+                        <td th:text="${p.id}">1</td>
+                        <td th:text="${p.name}">商品</td>
+                        <td th:text="${p.category}">分类</td>
+                        <td class="amount">￥<span th:text="${p.price}">0</span></td>
+                        <td th:text="${p.stock}">0</td>
+                        <td th:text="${p.status == 1 ? '上架' : '下架'}">上架</td>
+                        <td>
+                            <a th:href="@{/admin/product/edit/{id}(id=${p.id})}">编辑</a>
+                            <a th:href="@{/admin/product/delete/{id}(id=${p.id})}" onclick="return confirm('确认删除该商品？')" style="color:var(--danger);margin-left:10px">删除</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

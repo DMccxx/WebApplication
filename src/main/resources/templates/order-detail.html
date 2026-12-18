@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>订单详情 - 牛蛋商城</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="container">
+    <a href="/orders" style="color:var(--muted)">← 返回订单列表</a>
+    <h1 class="page-title" style="margin-top:16px">订单详情</h1>
+    <div th:if="${param.success}" class="alert alert-success">支付成功！确认邮件已处理（若配置了 SMTP 将发送至您的邮箱）。</div>
+    <div class="form-card" style="margin-bottom:18px">
+        <p>订单编号：<b th:text="${order.orderNo}">编号</b></p>
+        <p>下单时间：<span th:text="${order.createTime}">时间</span></p>
+        <p>订单状态：<span class="status" th:class="'status ' + ${order.status}" th:text="${order.status}">状态</span></p>
+        <p>收货信息：<span th:text="${order.receiverName}">姓名</span> <span th:text="${order.receiverPhone}">电话</span> <span th:text="${order.receiverAddress}">地址</span></p>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr></thead>
+            <tbody>
+            <tr th:each="it : ${items}">
+                <td th:text="${it.productName}">商品</td>
+                <td>￥<span th:text="${it.price}">0</span></td>
+                <td th:text="${it.quantity}">1</td>
+                <td class="amount">￥<span th:text="${it.subtotal}">0</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="cart-total" style="background:var(--card);border:1px solid var(--border);border-radius:10px">
+        <span>订单总额</span><span class="amount" style="font-size:22px">￥<span th:text="${order.totalAmount}">0</span></span>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>
