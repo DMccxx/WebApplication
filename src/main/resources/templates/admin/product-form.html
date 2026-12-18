@@ -27,6 +27,11 @@
                     <div class="form-group"><label>价格 *</label><input class="form-control" type="number" step="0.01" min="0" th:field="*{price}" required></div>
                     <div class="form-group"><label>库存 *</label><input class="form-control" type="number" min="0" th:field="*{stock}" required></div>
                     <div class="form-group"><label>描述</label><textarea class="form-control" th:field="*{description}"></textarea></div>
+                    <div class="form-group"><label>图片地址</label>
+                        <input class="form-control" th:field="*{image}" id="imageInput" placeholder="如：/images/products/p01.png（可不填，留空显示分类占位）">
+                        <img id="imagePreview" th:if="${product.image != null and product.image != ''}" th:src="${product.image}" alt="预览" style="margin-top:10px;max-width:160px;max-height:160px;object-fit:contain;border:1px solid #ddd;border-radius:6px;">
+                        <img id="imagePreviewEmpty" th:unless="${product.image != null and product.image != ''}" style="display:none;margin-top:10px;max-width:160px;max-height:160px;object-fit:contain;border:1px solid #ddd;border-radius:6px;">
+                    </div>
                     <div class="form-group"><label>状态</label>
                         <select class="form-control" th:field="*{status}">
                             <option value="1">上架</option><option value="0">下架</option>
@@ -40,5 +45,17 @@
     </div>
 </div>
 <div th:replace="~{fragments :: footer}"></div>
+<script>
+    // 图片地址输入时实时预览
+    var input = document.getElementById('imageInput');
+    var preview = document.getElementById('imagePreview') || document.getElementById('imagePreviewEmpty');
+    if (input && preview) {
+        input.addEventListener('input', function () {
+            var url = this.value.trim();
+            if (url) { preview.src = url; preview.style.display = 'block'; }
+            else { preview.style.display = 'none'; }
+        });
+    }
+</script>
 </body>
 </html>

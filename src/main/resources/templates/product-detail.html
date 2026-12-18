@@ -10,7 +10,10 @@
 <div class="container">
     <a href="/" style="color:var(--muted)">← 返回商品列表</a>
     <div class="detail-wrap" style="margin-top:16px">
-        <div class="detail-image"><span th:text="${product.category}">分类</span></div>
+        <div class="detail-image">
+            <img th:if="${product.image != null and product.image != ''}" th:src="${product.image}" th:alt="${product.name}">
+            <span th:unless="${product.image != null and product.image != ''}" th:text="${product.category}">分类</span>
+        </div>
         <div>
             <h1 th:text="${product.name}">商品名称</h1>
             <div class="detail-price">￥<span th:text="${product.price}">0.00</span></div>

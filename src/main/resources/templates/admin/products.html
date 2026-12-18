@@ -22,10 +22,11 @@
             <p style="margin-bottom:16px"><a href="/admin/product/new" class="btn btn-primary">+ 新增商品</a></p>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th>ID</th><th>商品名称</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
+                    <thead><tr><th>ID</th><th>图片</th><th>商品名称</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
                     <tbody>
                     <tr th:each="p : ${products}">
                         <td th:text="${p.id}">1</td>
+                        <td><img th:if="${p.image != null and p.image != ''}" th:src="${p.image}" th:alt="${p.name}" style="width:44px;height:44px;object-fit:contain;border:1px solid #eee;border-radius:4px;background:#fff;"><span th:unless="${p.image != null and p.image != ''}">—</span></td>
                         <td th:text="${p.name}">商品</td>
                         <td th:text="${p.category}">分类</td>
                         <td class="amount">￥<span th:text="${p.price}">0</span></td>
