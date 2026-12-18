@@ -30,7 +30,7 @@ MySQL 8.0 (shop_db)
 
 | 模块 | 主要功能 | 顾客 | 管理员 |
 |------|----------|:----:|:------:|
-| 用户模块 | 注册、登录、注销、Session 管理 | ✓ | ✓ |
+| 用户模块 | 注册（确认密码校验）、登录（错误类型区分）、注销、Session 管理、管理员重置密码 | ✓ | ✓ |
 | 商品模块 | 商品列表/搜索/详情、商品增删改 | 浏览 | 管理 |
 | 购物车模块 | 加入、改数量、删除、清空 | ✓ | — |
 | 订单模块 | 模拟支付下单、状态流转、历史查询 | ✓ | 管理 |
@@ -68,13 +68,18 @@ MySQL 8.0 (shop_db)
 | GET / | 首页（商品列表） |
 | GET /product/{id} | 商品详情 |
 | GET /login, /register | 登录/注册页 |
-| POST /user/login, /user/register, /user/logout | 用户操作 |
+| POST /user/login, /user/register, /user/logout | 用户操作（注册含 confirmPassword 校验） |
 | GET /cart, POST /cart/add, POST /cart/update, POST /cart/remove | 购物车 |
 | POST /order/checkout | 模拟支付下单 |
 | GET /orders, /orders/{id} | 订单列表/详情 |
 | GET /admin/** | 管理端页面（需 ADMIN 角色） |
 | POST /admin/product/save, /delete | 商品管理 |
 | POST /admin/order/status | 订单状态更新 |
+| POST /admin/user/status | 用户禁用/启用 |
+| POST /admin/user/resetPassword | 管理员重置用户密码（BCrypt 覆盖） |
+
+> 鉴权失败时用英文错误码重定向（`login_required` / `admin_required` / `no_permission` / `no_user` / `bad_credentials`），
+> 由模板映射为中文提示，避免未编码中文进入 URL 导致 Tomcat 400 白屏。
 
 ## 6. 目录结构
 
